@@ -1,0 +1,1 @@
+Run ./run.sh download then ./run.sh eda. Open 01_overview.ipynb. Historical trajectories and dev tasks are kept separate; never use dev answers as retrieval corpus. Notebook outputs should be cleared before commit.
