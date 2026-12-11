@@ -3,7 +3,7 @@
 Solo research workspace. [Competition](https://wsdm2027-cup.github.io/agenticsearch/) | [Dataset](https://huggingface.co/datasets/agentic-search-review-team/agentic-search) | [Starter Kit](https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit)
 
 ## Quick start (Linux)
-Requires Python 3.11, git, unzip, Docker Engine and Compose v2. Allow at least 30 GB plus Docker/model storage. Check shared GPU availability first.
+Requires Conda, git, unzip, Docker Engine and Compose v2. Allow at least 30 GB plus Docker/model storage. Check shared GPU availability first.
 
 ```bash
 git clone https://github.com/archivehee/cup_prep202612.git
@@ -11,13 +11,15 @@ cd cup_prep202612
 ./run.sh setup
 ./run.sh gpu
 ./run.sh upstream
-source .venv/bin/activate
+conda activate wsdm2027
 hf auth login
 ./run.sh download
 ./run.sh eda
 ```
 
-Accept dataset access terms on Hugging Face first. Never commit tokens. EDA opens locally on port 8888; from your laptop use SSH port forwarding (ssh -L 8888:localhost:8888 USER@SERVER). Open EDA/01_overview.ipynb and choose Python 3 (the project venv).
+Accept dataset access terms on Hugging Face first. Never commit tokens. EDA opens locally on port 8888; from your laptop use SSH port forwarding (ssh -L 8888:localhost:8888 USER@SERVER). Open EDA/01_overview.ipynb and choose Python (wsdm2027).
+
+The setup command creates a named Conda environment with Python 3.11 and installs PyTorch CUDA 12.8 and research dependencies. No system Python or base environment changes are needed. All run.sh Python commands use conda run, so activation is optional except for direct commands such as hf auth login. Set WSDM_ENV consistently to use a different environment name. Re-running setup reuses an existing Python 3.11 environment. The local pip freeze is saved to installed.local.txt.
 
 ## Official baseline
 ```bash

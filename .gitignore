@@ -16,3 +16,5 @@ configs/local.yaml
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
+
+installed.local.txt
